@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СПАРТАК — Клуб RPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E31E24;
+  --ink:#0B0B0D;
+  --panel:#18181B;
+  --border:rgba(255,255,255,0.08);
+  --white:#F5F4F2;
+  --dim:#9C9A9E;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--ink);color:var(--white);font-family:'Manrope',sans-serif;}
+.display{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+.diamond-strip{height:16px;background-image:repeating-linear-gradient(45deg, var(--red) 0 9px, var(--ink) 9px 18px);}
+
+header{
+  display:flex;align-items:center;gap:12px;padding:22px 6%;border-bottom:1px solid var(--border);
+}
+.logo-mark{width:28px;height:28px;background:var(--red);clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);}
+.logo-text{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1px;}
+
+section{padding:60px 6%;max-width:1100px;margin:0 auto;}
+h2{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,42px);margin-bottom:24px;}
+.section-num{font-family:'JetBrains Mono',monospace;color:var(--red);font-size:12px;letter-spacing:2px;display:block;margin-bottom:10px;}
+
+/* ABOUT */
+#about p{color:var(--dim);font-size:16px;line-height:1.8;font-weight:600;max-width:680px;margin-bottom:14px;}
+#about p:last-child{margin-bottom:0;color:var(--white);}
+
+/* ROSTER */
+.lead-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin-bottom:1px;}
+.lead-card{background:var(--ink);padding:20px 24px;border-left:3px solid var(--red);}
+.lead-role{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);letter-spacing:1.5px;margin-bottom:6px;}
+.lead-name{font-family:'Anton',sans-serif;font-size:22px;}
+
+.squad-list{display:flex;flex-direction:column;background:var(--border);gap:1px;}
+.squad-row{background:var(--ink);padding:14px 22px;display:flex;align-items:center;gap:16px;}
+.squad-row:hover{background:var(--panel);}
+.sr-num{font-family:'Anton',sans-serif;font-size:18px;color:rgba(255,255,255,0.25);width:30px;flex-shrink:0;}
+.sr-name{font-weight:800;font-size:15px;flex:1;}
+.sr-role{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);border:1px solid var(--border);border-radius:20px;padding:4px 10px;flex-shrink:0;}
+
+/* PHOTOS */
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;}
+
+footer{padding:30px 6%;text-align:center;color:var(--dim);font-size:13px;font-weight:600;border-top:1px solid var(--border);}
+.footer-extra{display:flex;justify-content:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.footer-chip{
+  background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:8px 16px;
+  font-size:12.5px;font-weight:700;color:var(--white);cursor:pointer;display:inline-flex;
+  align-items:center;gap:8px;transition:border-color .2s, color .2s;
+}
+.footer-chip:hover{border-color:var(--red);color:var(--red);}
+.egg-wrap{position:relative;display:inline-block;}
+.egg-bubble{
+  position:absolute;bottom:130%;left:50%;transform:translateX(-50%) scale(0.85);
+  background:var(--panel);border:1px solid var(--red);border-radius:10px;padding:9px 15px;
+  font-size:12px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .3s, transform .3s;
+}
+.egg-bubble.show{opacity:1;transform:translateX(-50%) scale(1);}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--red);color:#fff;padding:11px 22px;border-radius:8px;font-size:13px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;z-index:999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="diamond-strip"></div>
+
+<header>
+  <div class="logo-text">СПАРТАК</div>
+</header>
+
+<section id="about">
+  <span class="section-num mono">О КЛУБЕ</span>
+  <h2>Одна эмблема. Одна команда.</h2>
+  <p>«Спартак» — клуб в Russian Premier League, где ценят дисциплину состава, командную игру и красно-белую идентичность в каждом матче.</p>
+  <p>«Спартак» — это не просто клуб. Это коллектив, который готов побеждать и проигрывать, радоваться и грустить вместе. Ведь «Спартак» — это семья.</p>
+</section>
+
+<div class="diamond-strip"></div>
+
+<section id="roster">
+  <span class="section-num mono">СОСТАВ</span>
+  <h2>Люди в красно-белом</h2>
+
+  <div class="lead-row">
+    <div class="lead-card"><div class="lead-role mono">МЕНЕДЖЕР</div><div class="lead-name">QX_QcoS</div></div>
+    <div class="lead-card"><div class="lead-role mono">АССИСТЕНТ</div><div class="lead-name">kykux1</div></div>
+    <div class="lead-card"><div class="lead-role mono">АССИСТЕНТ</div><div class="lead-name">Yn9joqqq</div></div>
+  </div>
+
+  <div class="squad-list" id="squad-list"></div>
+</section>
+
+<div class="diamond-strip"></div>
+
+<section id="photos">
+  <span class="section-num mono">ФОТО</span>
+  <h2>Наши лица</h2>
+  <div class="photo-grid" id="photo-grid"></div>
+</section>
+
+<footer>
+  <div class="footer-extra">
+    <div class="footer-chip" onclick="copyManager()">✉️ Написать менеджеру</div>
+    <div class="egg-wrap">
+      <div class="footer-chip" onclick="showEgg()">ОН СПИД</div>
+      <div class="egg-bubble" id="egg-bubble"></div>
+    </div>
+  </div>
+  © 2026 СПАРТАК · Клуб Russian Premier League
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const PLAYERS = [
+  "slavaterminator1337","Penguin_bobuk","THAHKYOU200","magnyannn","sseenn131",
+  "samuy_slitiy","touzaa3","lols7878ks2","Misha_YT7205","klavuatypa7",
+  "vhyzkx","qoowowieiss","KIwkabtw"
+];
+document.getElementById('squad-list').innerHTML = PLAYERS.map((name,i)=>`
+  <div class="squad-row">
+    <div class="sr-num mono">${String(i+1).padStart(2,'0')}</div>
+    <div class="sr-name">${name}</div>
+    <div class="sr-role mono">ИГРОК</div>
+  </div>
+`).join('');
+
+const PHOTOS = ["assets/fan1.png","assets/fan2.png","assets/fan3.png","assets/fan4.png","assets/fan5.png","assets/fan6.png","assets/fan7.png"];
+document.getElementById('photo-grid').innerHTML = PHOTOS.map(src=>`<img src="${src}" alt="Клуб">`).join('');
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function copyManager(){
+  const nick = "Yn9joqqq";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(nick).then(()=>{
+      showToast('Ник менеджера скопирован: ' + nick);
+    }).catch(()=>{
+      showToast('Ник менеджера: ' + nick);
+    });
+  } else {
+    showToast('Ник менеджера: ' + nick);
+  }
+}
+function showEgg(){
+  const b = document.getElementById('egg-bubble');
+  b.textContent = "СБРЕХАЙ";
+  b.classList.add('show');
+  clearTimeout(window._eggTimer);
+  window._eggTimer = setTimeout(()=>b.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
